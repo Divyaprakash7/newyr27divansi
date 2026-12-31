@@ -1,0 +1,36 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(120% 90% at 50% 0%,#3b1c52,#150a26 60%,#090512);color:#fff4ea;font-family:"Playfair Display",Georgia,serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 18px}
+h1{font-style:italic;font-size:clamp(34px,10vw,56px);text-shadow:0 0 24px #ff8fb380}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#env{position:relative;width:min(320px,86vw);aspect-ratio:3/2;border:0;background:#d9466f;border-radius:10px;cursor:pointer;box-shadow:0 18px 50px #0008;animation:float 3s ease-in-out infinite}
+#env::before{content:"";position:absolute;inset:0;background:#e85d84;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:10px}
+.flap{position:absolute;inset:0 0 40% 0;background:#f27a9c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.seal{position:absolute;left:50%;top:58%;translate:-50% -50%;width:62px;height:62px;border-radius:50%;background:#8e1b3f;color:#ffd9a0;font-size:30px;line-height:60px;z-index:2;transition:opacity .3s}
+#env.open{animation:none}#env.open .flap{transform:rotateX(180deg)}#env.open .seal{opacity:0}
+@keyframes float{50%{translate:0 -10px}}
+.hint{font-family:Caveat,cursive;font-size:26px;color:#ffc9d8}
+#card{display:none;width:min(440px,100%);flex-direction:column;gap:30px;align-items:center}
+#card.show{display:flex;animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+figure{background:#fffaf3;padding:12px 12px 8px;width:min(300px,90%);rotate:-3deg;box-shadow:0 16px 40px #0009;color:#5a2038}
+.photo{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,#ffd1dc,#ffb38a);font-size:64px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+figcaption{font-family:Caveat,cursive;font-size:28px;padding-top:6px}
+article{background:#fff6e9;color:#4a1f33;border-radius:8px;padding:28px 24px;text-align:left;font-family:Caveat,cursive;font-size:25px;line-height:1.4;box-shadow:0 16px 40px #0007}
+article p+p{margin-top:14px}
+#gallery{width:100%}
+#gallery h2{font-style:italic;font-size:26px;margin-bottom:18px}
+#book{display:grid;width:min(300px,86%);margin:0 auto;perspective:1400px;cursor:pointer;touch-action:pan-y;user-select:none}
+#book figure{grid-area:1/1;position:relative;width:100%;rotate:none;padding:14px 14px 8px 22px;border-radius:3px 10px 10px 3px;transform-origin:left center;backface-visibility:hidden;transition:transform .8s ease-in-out,z-index 0s .4s;box-shadow:2px 3px 0 #e6d8c8,4px 10px 24px #0008}
+#book figure::before{content:"";position:absolute;inset:0 auto 0 0;width:16px;background:linear-gradient(90deg,#5a203855,transparent)}
+#book figure.flipped{transform:rotateY(-180deg);pointer-events:none}
+#book img{pointer-events:none}
+#book .cover{background:#8e1b3f;color:#ffd9a0}
+#book .cover .photo{background:none;border:2px solid #ffd9a0;font:italic 600 34px "Playfair Display",Georgia,serif}
+.turn{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;font-family:Caveat,cursive;font-size:22px;color:#ffc9d8}
+.turn button,#again{background:none;border:1px solid #ffc9d8;color:#ffc9d8;border-radius:99px;padding:10px 16px;font:600 14px "Playfair Display",serif;cursor:pointer}
+.turn button:disabled{opacity:.35;cursor:default}
+/* small phones */
+@media (max-width:360px){article{padding:22px 16px;font-size:22px}.turn button{padding:8px 10px;font-size:13px}}
